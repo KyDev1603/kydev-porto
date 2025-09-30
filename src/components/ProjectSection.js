@@ -29,7 +29,7 @@ const ProjectSection = ({ isDarkMode = false, currentLanguage, translations }) =
       description: {
         en: 'Modern and responsive pricelist website built with React and Tailwind CSS. Features elegant design, smooth animations, and optimized performance for showcasing digital products.',
         id: 'Website pricelist modern dan responsif yang dibangun dengan React dan Tailwind CSS. Menampilkan desain elegan, animasi halus, dan performa optimal untuk menampilkan produk digital.',
-        ja: 'Reactとtailwind CSSで構築されたモダンでレスポンシブな価格表ウェブサイト。エレガントなデザイン、スムーズなアニメーション、デジタル製品を紹介するための最適化されたパフォーマンスを特徴としています。'
+        ja: 'ReactとTailwind CSSで構築されたモダンでレスポンシブな価格表ウェブサイト。エレガントなデザイン、スムーズなアニメーション、デジタル製品を紹介するための最適化されたパフォーマンスを特徴としています。'
       },
       image: '/assets/projek/website/image.png',
       technologies: ['React', 'Tailwind CSS', 'Vite', 'Lucide Icons'],
@@ -181,7 +181,7 @@ const ProjectSection = ({ isDarkMode = false, currentLanguage, translations }) =
               <span className={`text-sm font-medium transition-colors duration-300 ${
                 isDarkMode ? 'text-gray-300' : 'text-gray-600'
               }`}>
-                "{t('builtWithPassion') || 'Built with passion and dedication'}"
+                &ldquo;{t('builtWithPassion') || 'Built with passion and dedication'}&rdquo;
               </span>
             </div>
           </div>
@@ -229,11 +229,10 @@ const ProjectSection = ({ isDarkMode = false, currentLanguage, translations }) =
             >
               {/* Project Image */}
               <div className={`relative overflow-hidden ${project.isBot ? 'h-80' : 'h-64'}`}>
-                <div className={`absolute inset-0 transition-transform duration-700 ${
-                  hoveredProject === project.id ? 'scale-110' : 'scale-100'
-                } ${project.isBot ? 'flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800' : ''}`}>
-                  <img 
-                    src={project.image} 
+                <div className={`absolute inset-0 transition-transform duration-700 ${hoveredProject === project.id ? 'scale-110' : 'scale-100'
+                  } ${project.isBot ? 'flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800' : ''}`}>
+                  <img
+                    src={project.image}
                     alt={project.title}
                     className={`${project.isBot ? 'h-full w-auto max-w-none object-contain' : 'w-full h-full object-cover'}`}
                   />

@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { 
   Building2, 
   Calendar, 
@@ -21,20 +21,20 @@ const PengalamanSection = ({ isDarkMode = false, currentLanguage, translations }
   const sectionRef = useRef(null);
 
   // Translation helper function
-  const t = (key) => {
+  const t = useCallback((key) => {
     if (!translations[currentLanguage]) return key;
     return translations[currentLanguage].translations[key] || key;
-  };
+  }, [translations, currentLanguage]);
 
   // Helper function to ensure array format
-  const ensureArray = (value) => {
+  const ensureArray = useCallback((value) => {
     if (Array.isArray(value)) return value;
     if (typeof value === 'string') return [value];
     return [];
-  };
+  }, []);
 
   // Get dynamic tab labels
-  const getTabLabels = () => {
+  const getTabLabels = useCallback(() => {
     switch (currentLanguage) {
       case 'id':
         return {
@@ -55,10 +55,10 @@ const PengalamanSection = ({ isDarkMode = false, currentLanguage, translations }
           education: 'Education'
         };
     }
-  };
+  }, [currentLanguage]);
 
   // Get main description based on language
-  const getMainDescription = () => {
+  const getMainDescription = useCallback(() => {
     switch (currentLanguage) {
       case 'id':
         return "Perjalanan karir dan pendidikan yang membentuk skill dan pengalaman saya dalam dunia teknologi";
@@ -67,10 +67,10 @@ const PengalamanSection = ({ isDarkMode = false, currentLanguage, translations }
       default:
         return "Career and educational journey that shaped my skills and experience in the world of technology";
     }
-  };
+  }, [currentLanguage]);
 
   // Get status labels
-  const getStatusLabels = () => {
+  const getStatusLabels = useCallback(() => {
     switch (currentLanguage) {
       case 'id':
         return {
@@ -88,10 +88,10 @@ const PengalamanSection = ({ isDarkMode = false, currentLanguage, translations }
           completed: 'Completed'
         };
     }
-  };
+  }, [currentLanguage]);
 
   // Get section labels
-  const getSectionLabels = () => {
+  const getSectionLabels = useCallback(() => {
     switch (currentLanguage) {
       case 'id':
         return {
@@ -121,10 +121,10 @@ const PengalamanSection = ({ isDarkMode = false, currentLanguage, translations }
           achievementsCapabilities: 'Achievements & Capabilities'
         };
     }
-  };
+  }, [currentLanguage]);
 
   // Get stats labels
-  const getStatsLabels = () => {
+  const getStatsLabels = useCallback(() => {
     switch (currentLanguage) {
       case 'id':
         return {
@@ -145,9 +145,9 @@ const PengalamanSection = ({ isDarkMode = false, currentLanguage, translations }
           yearsEducation: 'Years Education'
         };
     }
-  };
+  }, [currentLanguage]);
 
-  const pengalaman = [
+  const pengalaman = useMemo(() => [
     {
       id: 'cv-mandiri',
       company: t('cvMandiri') || 'CV MANDIRI TEKNISI',
@@ -198,9 +198,9 @@ const PengalamanSection = ({ isDarkMode = false, currentLanguage, translations }
       icon: Wrench,
       color: isDarkMode ? 'from-blue-400 to-cyan-600' : 'from-blue-500 to-cyan-700'
     }
-  ];
+  ], [t, ensureArray, isDarkMode]);
 
-  const education = {
+  const education = useMemo(() => ({
     id: 'smkn5',
     school: t('smkn5Jakarta') || 'SMKN 5 JAKARTA',
     major: t('metalFabricationManufacturing') || 'Teknik Fabrikasi Logam & Manufaktur',
@@ -217,9 +217,10 @@ const PengalamanSection = ({ isDarkMode = false, currentLanguage, translations }
     ]),
     icon: Award,
     color: isDarkMode ? 'from-purple-400 to-pink-600' : 'from-purple-500 to-pink-700'
-  };
+  }), [t, ensureArray, isDarkMode]);
 
-  const allExperience = [...pengalaman, education];
+  const allExperience = useMemo(() => [...pengalaman, education], [pengalaman, education]);
+
   const tabLabels = getTabLabels();
   const statusLabels = getStatusLabels();
   const sectionLabels = getSectionLabels();

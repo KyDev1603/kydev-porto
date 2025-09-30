@@ -109,28 +109,36 @@ const AboutSection = ({ isDarkMode, currentLanguage, translations }) => {
         const [displayNumber, setDisplayNumber] = useState('0');
 
         useEffect(() => {
-            if (!isVisible) return;
+            let timer;
+            let interval;
+            
+            if (isVisible) {
+                timer = setTimeout(() => {
+                    if (number.includes('+')) {
+                        const targetNum = parseInt(number.replace('+', ''));
+                        let current = 0;
+                        const increment = targetNum / 30;
 
-            setTimeout(() => {
-                if (number.includes('+')) {
-                    const targetNum = parseInt(number.replace('+', ''));
-                    let current = 0;
-                    const increment = targetNum / 30;
-
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= targetNum) {
-                            setDisplayNumber(number);
-                            clearInterval(timer);
-                        } else {
-                            setDisplayNumber(Math.floor(current) + '+');
-                        }
-                    }, 50);
-                } else {
-                    setDisplayNumber(number);
-                }
-            }, delay);
-        }, [isVisible, number, delay]);
+                        interval = setInterval(() => {
+                            current += increment;
+                            if (current >= targetNum) {
+                                setDisplayNumber(number);
+                                clearInterval(interval);
+                            } else {
+                                setDisplayNumber(Math.floor(current) + '+');
+                            }
+                        }, 50);
+                    } else {
+                        setDisplayNumber(number);
+                    }
+                }, delay);
+            }
+            
+            return () => {
+                if (timer) clearTimeout(timer);
+                if (interval) clearInterval(interval);
+            };
+        }, [number, delay]);
 
         return displayNumber;
     };
